@@ -9,7 +9,7 @@ type Peak = {
   rightWidth: number
 }
 
-type RidgeLayer = {
+type Ridge = {
   base: number
   amplitude: number
   parallax: number
@@ -19,54 +19,21 @@ type RidgeLayer = {
   peaks: Peak[]
 }
 
-const layers: RidgeLayer[] = [
-  {
-    base: 0.94,
-    amplitude: 0.65,
-    parallax: 1.4,
-    speed: 0.002,
-    fill: 'rgba(164, 122, 96, 0.10)',
-    stroke: 'rgba(117, 67, 45, 0.20)',
-    peaks: [
-      { center: 0.03, height: 0.28, leftWidth: 0.15, rightWidth: 0.13 },
-      { center: 0.26, height: 0.44, leftWidth: 0.12, rightWidth: 0.17 },
-      { center: 0.53, height: 0.34, leftWidth: 0.17, rightWidth: 0.12 },
-      { center: 0.79, height: 0.48, leftWidth: 0.14, rightWidth: 0.16 },
-      { center: 1.02, height: 0.3, leftWidth: 0.13, rightWidth: 0.13 },
-    ],
-  },
-  {
-    base: 1.02,
-    amplitude: 0.82,
-    parallax: 2.5,
-    speed: 0.003,
-    fill: 'rgba(164, 122, 96, 0.12)',
-    stroke: 'rgba(117, 67, 45, 0.34)',
-    peaks: [
-      { center: 0.09, height: 0.35, leftWidth: 0.12, rightWidth: 0.08 },
-      { center: 0.34, height: 0.63, leftWidth: 0.1, rightWidth: 0.16 },
-      { center: 0.6, height: 0.4, leftWidth: 0.13, rightWidth: 0.1 },
-      { center: 0.84, height: 0.72, leftWidth: 0.12, rightWidth: 0.17 },
-      { center: 1.08, height: 0.42, leftWidth: 0.1, rightWidth: 0.12 },
-    ],
-  },
-  {
-    base: 1.1,
-    amplitude: 0.96,
-    parallax: 4,
-    speed: 0.004,
-    fill: 'rgba(117, 67, 45, 0.08)',
-    stroke: 'rgba(117, 67, 45, 0.44)',
-    peaks: [
-      { center: -0.05, height: 0.38, leftWidth: 0.11, rightWidth: 0.08 },
-      { center: 0.18, height: 0.68, leftWidth: 0.09, rightWidth: 0.12 },
-      { center: 0.45, height: 0.42, leftWidth: 0.12, rightWidth: 0.1 },
-      { center: 0.7, height: 0.57, leftWidth: 0.1, rightWidth: 0.12 },
-      { center: 0.93, height: 0.82, leftWidth: 0.11, rightWidth: 0.14 },
-      { center: 1.17, height: 0.42, leftWidth: 0.12, rightWidth: 0.08 },
-    ],
-  },
-]
+const ridge: Ridge = {
+  base: 0.98,
+  amplitude: 0.84,
+  parallax: 3,
+  speed: 0.003,
+  fill: 'rgba(117, 67, 45, 0.07)',
+  stroke: 'rgba(117, 67, 45, 0.46)',
+  peaks: [
+    { center: 0.08, height: 0.36, leftWidth: 0.12, rightWidth: 0.09 },
+    { center: 0.34, height: 0.68, leftWidth: 0.1, rightWidth: 0.15 },
+    { center: 0.59, height: 0.43, leftWidth: 0.14, rightWidth: 0.1 },
+    { center: 0.84, height: 0.78, leftWidth: 0.12, rightWidth: 0.16 },
+    { center: 1.08, height: 0.4, leftWidth: 0.1, rightWidth: 0.12 },
+  ],
+}
 
 function ridgeShape(position: number, peaks: Peak[]) {
   const wrappedPosition = ((position % 1) + 1) % 1
@@ -107,56 +74,54 @@ export function HimalayaOutline() {
       const seconds = time / 1000
       const segments = Math.ceil(width / 2.5) + 2
 
-      layers.forEach((layer, layerIndex) => {
-        const points: { x: number; y: number; elevation: number }[] = []
-        const offset = pointer.current * layer.parallax
+      const points: { x: number; y: number; elevation: number }[] = []
+      const offset = pointer.current * ridge.parallax
 
-        for (let i = 0; i < segments; i++) {
-          const x = (i - 1) * 2.5
-          const elevation = ridgeShape(
-            (x + offset) / Math.max(width, 1) + seconds * layer.speed,
-            layer.peaks,
-          )
-          points.push({ x, y: height * layer.base - elevation * height * layer.amplitude, elevation })
-        }
+      for (let i = 0; i < segments; i++) {
+        const x = (i - 1) * 2.5
+        const elevation = ridgeShape(
+          (x + offset) / Math.max(width, 1) + seconds * ridge.speed,
+          ridge.peaks,
+        )
+        points.push({ x, y: height * ridge.base - elevation * height * ridge.amplitude, elevation })
+      }
 
-        context.beginPath()
-        points.forEach(({ x, y }, index) => {
-          if (index === 0) context.moveTo(x, y)
-          else context.lineTo(x, y)
-        })
-        context.lineTo(width, height)
-        context.lineTo(0, height)
-        context.closePath()
-        context.fillStyle = layer.fill
-        context.fill()
-
-        context.beginPath()
-        points.forEach(({ x, y }, index) => {
-          if (index === 0) context.moveTo(x, y)
-          else context.lineTo(x, y)
-        })
-        context.strokeStyle = layer.stroke
-        context.lineWidth = layerIndex === layers.length - 1 ? 1.35 : 1
-        context.lineJoin = 'round'
-        context.lineCap = 'round'
-        context.stroke()
-
-        context.beginPath()
-        let tracingSnowline = false
-        points.forEach(({ x, y, elevation }) => {
-          if (elevation > 0.55) {
-            if (!tracingSnowline) context.moveTo(x, y + 2)
-            else context.lineTo(x, y + 2)
-            tracingSnowline = true
-          } else {
-            tracingSnowline = false
-          }
-        })
-        context.strokeStyle = 'rgba(255, 247, 232, 0.62)'
-        context.lineWidth = 1.15
-        context.stroke()
+      context.beginPath()
+      points.forEach(({ x, y }, index) => {
+        if (index === 0) context.moveTo(x, y)
+        else context.lineTo(x, y)
       })
+      context.lineTo(width, height)
+      context.lineTo(0, height)
+      context.closePath()
+      context.fillStyle = ridge.fill
+      context.fill()
+
+      context.beginPath()
+      points.forEach(({ x, y }, index) => {
+        if (index === 0) context.moveTo(x, y)
+        else context.lineTo(x, y)
+      })
+      context.strokeStyle = ridge.stroke
+      context.lineWidth = 1.35
+      context.lineJoin = 'round'
+      context.lineCap = 'round'
+      context.stroke()
+
+      context.beginPath()
+      let tracingSnowline = false
+      points.forEach(({ x, y, elevation }) => {
+        if (elevation > 0.55) {
+          if (!tracingSnowline) context.moveTo(x, y + 2)
+          else context.lineTo(x, y + 2)
+          tracingSnowline = true
+        } else {
+          tracingSnowline = false
+        }
+      })
+      context.strokeStyle = 'rgba(255, 247, 232, 0.62)'
+      context.lineWidth = 1.15
+      context.stroke()
     }
 
     const animate = (time: number) => {
