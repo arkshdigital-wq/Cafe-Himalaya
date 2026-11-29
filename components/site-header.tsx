@@ -5,8 +5,8 @@ import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 
 const links = [
-  { href: '#story', label: 'Story' },
   { href: '#menu', label: 'Menu' },
+  { href: '#story', label: 'Story' },
   { href: '#ritual', label: 'Ritual' },
   { href: '#visit', label: 'Visit' },
 ]

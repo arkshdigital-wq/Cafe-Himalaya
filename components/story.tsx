@@ -17,7 +17,7 @@ export function Story() {
         </div>
         <div className="md:col-span-6">
           <Reveal className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
-            <span className="text-accent">§ 01</span> — The Story
+            <span className="text-accent">§ 02</span> — The Story
           </Reveal>
           <Reveal as="h2" className="mt-6 font-serif text-4xl leading-[1.05] tracking-tight text-balance md:text-7xl">
             We started with one dented pot, a borrowed stove, and a <em className="text-accent">stubborn</em>{' '}

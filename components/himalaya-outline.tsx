@@ -28,13 +28,10 @@ const ridge: Ridge = {
 }
 
 const peaks: Peak[] = [
-  { center: 0.035, height: 0.72, leftWidth: 0.13, rightWidth: 0.09 },
-  { center: 0.15, height: 0.44, leftWidth: 0.035, rightWidth: 0.045 },
-  { center: 0.25, height: 0.96, leftWidth: 0.1, rightWidth: 0.19 },
-  { center: 0.45, height: 0.52, leftWidth: 0.05, rightWidth: 0.065 },
-  { center: 0.61, height: 0.84, leftWidth: 0.2, rightWidth: 0.11 },
-  { center: 0.77, height: 0.42, leftWidth: 0.035, rightWidth: 0.05 },
-  { center: 0.87, height: 1, leftWidth: 0.08, rightWidth: 0.16 },
+  { center: 0.1, height: 0.56, leftWidth: 0.24, rightWidth: 0.14 },
+  { center: 0.46, height: 0.6, leftWidth: 0.16, rightWidth: 0.16 },
+  { center: 0.64, height: 0.38, leftWidth: 0.1, rightWidth: 0.1 },
+  { center: 0.82, height: 0.98, leftWidth: 0.18, rightWidth: 0.23 },
 ]
 
 function ridgeShape(position: number) {
