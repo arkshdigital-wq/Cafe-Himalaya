@@ -20,7 +20,7 @@ type Peak = {
 
 const ridge: Ridge = {
   base: 0.86,
-  amplitude: 0.82,
+  amplitude: 0.86,
   speed: 0.006,
   parallax: 4,
   color: '#75432d',
@@ -28,12 +28,12 @@ const ridge: Ridge = {
 }
 
 const peaks: Peak[] = [
-  { center: 0.035, height: 0.56, leftWidth: 0.13, rightWidth: 0.09 },
-  { center: 0.15, height: 0.3, leftWidth: 0.035, rightWidth: 0.045 },
-  { center: 0.25, height: 0.82, leftWidth: 0.1, rightWidth: 0.19 },
-  { center: 0.45, height: 0.38, leftWidth: 0.05, rightWidth: 0.065 },
-  { center: 0.61, height: 0.7, leftWidth: 0.2, rightWidth: 0.11 },
-  { center: 0.77, height: 0.27, leftWidth: 0.035, rightWidth: 0.05 },
+  { center: 0.035, height: 0.72, leftWidth: 0.13, rightWidth: 0.09 },
+  { center: 0.15, height: 0.44, leftWidth: 0.035, rightWidth: 0.045 },
+  { center: 0.25, height: 0.96, leftWidth: 0.1, rightWidth: 0.19 },
+  { center: 0.45, height: 0.52, leftWidth: 0.05, rightWidth: 0.065 },
+  { center: 0.61, height: 0.84, leftWidth: 0.2, rightWidth: 0.11 },
+  { center: 0.77, height: 0.42, leftWidth: 0.035, rightWidth: 0.05 },
   { center: 0.87, height: 1, leftWidth: 0.08, rightWidth: 0.16 },
 ]
 
@@ -53,7 +53,7 @@ function ridgeShape(position: number) {
   const detail =
     Math.sin(wrappedPosition * Math.PI * 58 + 0.4) * 0.018 +
     Math.sin(wrappedPosition * Math.PI * 94 + 2.1) * 0.008
-  const contour = 0.1 + highestPeak * 0.86 + detail * Math.pow(highestPeak, 2.4)
+  const contour = 0.1 + highestPeak * 0.9 + detail * Math.pow(highestPeak, 2.4)
   return Math.max(0.1, Math.min(0.99, contour))
 }
 
