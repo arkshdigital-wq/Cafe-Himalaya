@@ -1,132 +1,158 @@
-'use client'
-
-import Image from 'next/image'
-import { useState } from 'react'
 import { Reveal } from './reveal'
-import { cn } from '@/lib/utils'
 
-type Item = { name: string; note: string; price: string; image: string }
+type MenuItem = { name: string; price: string }
+type MenuCategory = { name: string; items: MenuItem[] }
 
-const menu: Record<string, Item[]> = {
-  Chai: [
-    { name: 'Classic Karak', note: 'Assam, cardamom, evaporated milk', price: '6', image: '/images/hero-chai.png' },
-    { name: 'Zafrani', note: 'Saffron threads, rose, pistachio dust', price: '12', image: '/images/spices.png' },
-    { name: 'Adrak Masala', note: 'Fresh ginger, clove, black pepper', price: '8', image: '/images/spices.png' },
-    { name: 'Kashmiri Noon', note: 'Pink tea, salt, crushed almond', price: '14', image: '/images/hero-chai.png' },
-  ],
-  Bites: [
-    { name: 'Bun Maska', note: 'Soft bun, salted butter, griddled', price: '9', image: '/images/snacks.png' },
-    { name: 'Punjabi Samosa', note: 'Spiced potato, pea, tamarind', price: '7', image: '/images/snacks.png' },
-    { name: 'Chips Oman Paratha', note: 'Flaky paratha, cheese, crisps', price: '15', image: '/images/snacks.png' },
-    { name: 'Keema Pav', note: 'Slow lamb mince, buttered pav', price: '22', image: '/images/interior.png' },
-  ],
-}
+const menuCategories: MenuCategory[] = [
+  {
+    name: 'Signature Chai',
+    items: [
+      { name: 'Karak Chai', price: '1' },
+      { name: 'Himalayan Special Chai', price: '3' },
+      { name: 'Fresh Milk', price: '3' },
+      { name: 'Matka Chai', price: '5' },
+      { name: 'Classic Karak', price: '6' },
+      { name: 'Zafrani', price: '12' },
+      { name: 'Adrak Masala', price: '8' },
+      { name: 'Kashmiri Noon', price: '14' },
+    ],
+  },
+  {
+    name: 'Hot Coffee',
+    items: [
+      { name: 'Espresso', price: '10' },
+      { name: 'Double Espresso', price: '12' },
+      { name: 'Macchiato', price: '14' },
+      { name: 'Cappuccino', price: '16' },
+      { name: 'Latte', price: '14' },
+      { name: 'Strawberry Latte', price: '18' },
+      { name: 'Spanish Latte', price: '18' },
+      { name: 'Flat White', price: '12' },
+      { name: 'Ristretto', price: '8' },
+      { name: 'Americano Single', price: '12' },
+      { name: 'Americano Double', price: '14' },
+      { name: 'Café Mocha', price: '18' },
+    ],
+  },
+  {
+    name: 'Tea Selection',
+    items: [
+      { name: 'English Breakfast Tea', price: '12' },
+      { name: 'Green Tea', price: '10' },
+      { name: 'Earl Grey Tea', price: '16' },
+      { name: 'Chamomile Tea', price: '16' },
+      { name: 'Jasmine Tea', price: '16' },
+      { name: 'Peach Iced Tea', price: '12' },
+      { name: 'Lemon Iced Tea', price: '12' },
+    ],
+  },
+  {
+    name: 'Iced Coffee',
+    items: [
+      { name: 'Iced Latte', price: '16' },
+      { name: 'Iced Strawberry Latte', price: '18' },
+      { name: 'Iced Spanish Latte', price: '20' },
+      { name: 'Iced Mocha', price: '18' },
+    ],
+  },
+  {
+    name: 'Fresh Juices',
+    items: [
+      { name: 'Orange', price: '12' },
+      { name: 'Watermelon', price: '12' },
+      { name: 'Apple', price: '12' },
+      { name: 'Mango', price: '15' },
+      { name: 'Lemon', price: '10' },
+      { name: 'Carrot', price: '12' },
+      { name: 'Orange Carrot', price: '15' },
+      { name: 'Apple Carrot', price: '15' },
+      { name: 'Beetroot Carrot', price: '15' },
+    ],
+  },
+  {
+    name: 'Signature Juices & Smoothies',
+    items: [
+      { name: 'Good Mood', price: '20' },
+      { name: 'Calm Down Smoothie', price: '20' },
+      { name: 'Mango Smoothie', price: '18' },
+      { name: 'Banana Smoothie', price: '15' },
+      { name: 'Avocado Smoothie', price: '18' },
+    ],
+  },
+  {
+    name: 'Milk Shakes',
+    items: [
+      { name: 'Chocolate', price: '12' },
+      { name: 'Vanilla', price: '14' },
+      { name: 'Oreo', price: '16' },
+      { name: 'Banana', price: '12' },
+      { name: 'Strawberry', price: '14' },
+    ],
+  },
+  {
+    name: 'Bites',
+    items: [
+      { name: 'Bun Maska', price: '9' },
+      { name: 'Punjabi Samosa', price: '7' },
+      { name: 'Chips Oman Paratha', price: '15' },
+      { name: 'Keema Pav', price: '22' },
+    ],
+  },
+]
 
 export function MenuSection() {
-  const categories = Object.keys(menu)
-  const [category, setCategory] = useState(categories[0])
-  const [active, setActive] = useState(0)
-  const items = menu[category]
-
   return (
-    <section id="menu" className="menu-paper-texture relative isolate bg-foreground py-20 text-background md:py-28">
+    <section
+      id="menu"
+      aria-labelledby="menu-title"
+      className="menu-paper-texture relative isolate bg-foreground py-20 text-background md:py-28"
+    >
       <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-10">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+        <div className="grid gap-8 border-b border-background/20 pb-10 md:grid-cols-[1fr_auto] md:items-end">
           <div>
             <Reveal className="text-[11px] uppercase tracking-[0.25em] text-background/60">
-              <span className="text-accent">§ 02</span> — The Menu
+              <span className="text-accent">§ 01</span> — The Menu
             </Reveal>
-            <Reveal as="h2" delay={100} className="mt-6 font-serif text-6xl leading-none tracking-tight md:text-8xl">
-              Small <em className="text-accent">menu.</em>
-              <br />
-              Big pots.
+            <Reveal delay={100}>
+              <h2 id="menu-title" className="mt-5 font-serif text-5xl leading-none tracking-tight sm:text-6xl md:text-7xl">
+                Good things,
+                <br />
+                <em className="text-accent">made to share.</em>
+              </h2>
             </Reveal>
           </div>
-          <Reveal delay={200}>
-            <div role="tablist" aria-label="Menu categories" className="flex gap-2">
-              {categories.map((c) => (
-                <button
-                  key={c}
-                  role="tab"
-                  aria-selected={category === c}
-                  onClick={() => {
-                    setCategory(c)
-                    setActive(0)
-                  }}
-                  className={cn(
-                    'rounded-full border px-6 py-2 text-xs uppercase tracking-[0.2em] transition-colors duration-300',
-                    category === c
-                      ? 'border-accent bg-accent text-accent-foreground'
-                      : 'border-background/30 hover:border-background',
-                  )}
-                >
-                  {c}
-                </button>
-              ))}
-            </div>
+          <Reveal delay={200} className="max-w-sm text-sm leading-6 text-background/60 md:text-right">
+            Chai and coffee classics, fresh juices, comforting shakes, and snacks for the table.
           </Reveal>
         </div>
 
-        <div className="mt-12 grid gap-8 md:grid-cols-12">
-          <ul key={category} className="md:col-span-7" role="tabpanel" aria-label={category}>
-            {items.map((item, i) => (
-              <li
-                key={item.name}
-                className={cn(
-                  'animate-fade-up border-t border-background/20 transition-colors duration-300 last:border-b',
-                  active === i ? 'bg-accent/10' : 'bg-transparent',
-                )}
-                style={{ animationDelay: `${i * 80}ms` }}
-              >
-                <button
-                  type="button"
-                  aria-pressed={active === i}
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  onClick={() => setActive(i)}
-                  className="group flex w-full items-baseline gap-6 py-6 text-left"
-                >
-                  <span className="text-[11px] tabular-nums text-background/50">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="flex-1">
-                    <span
-                      className={cn(
-                        'block font-serif text-3xl transition-all duration-500 md:text-5xl',
-                        active === i ? 'translate-x-3 italic text-accent' : 'group-hover:translate-x-2',
-                      )}
-                    >
-                      {item.name}
-                    </span>
-                    <span className="mt-1 block text-sm text-background/60">{item.note}</span>
+        <div className="mt-10 grid gap-x-10 gap-y-9 md:grid-cols-2 md:gap-y-12">
+          {menuCategories.map((category, index) => (
+            <Reveal key={category.name} delay={Math.min(index * 45, 225)}>
+              <section aria-labelledby={`menu-category-${index}`} className="border-t border-background/20 pt-4">
+                <div className="mb-3 flex items-baseline justify-between gap-4">
+                  <h3 id={`menu-category-${index}`} className="font-serif text-2xl leading-tight sm:text-3xl">
+                    {category.name}
+                  </h3>
+                  <span aria-hidden="true" className="text-[10px] tabular-nums tracking-[0.2em] text-accent/80">
+                    {String(index + 1).padStart(2, '0')}
                   </span>
-                  <span className="font-serif text-2xl tabular-nums">
-                    <span className="text-xs uppercase tracking-[0.2em] text-background/50">AED </span>
-                    {item.price}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-
-          <div className="relative hidden md:col-span-5 md:block">
-            <div className="sticky top-28 aspect-[4/5] overflow-hidden">
-              {items.map((item, i) => (
-                <Image
-                  key={item.name}
-                  src={item.image}
-                  alt={active === i ? item.name : ''}
-                  fill
-                  sizes="40vw"
-                  className={cn(
-                    'object-cover transition-all duration-700 ease-out',
-                    active === i ? 'scale-100 opacity-100' : 'scale-110 opacity-0',
-                  )}
-                />
-              ))}
-              <div className="absolute bottom-4 left-4 rounded-full bg-background px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-foreground">
-                {items[active]?.name}
-              </div>
-            </div>
-          </div>
+                </div>
+                <ul>
+                  {category.items.map((item) => (
+                    <li key={`${category.name}-${item.name}`} className="flex min-w-0 items-baseline gap-2 border-b border-background/10 py-2.5 sm:gap-3">
+                      <span className="min-w-0 text-sm sm:text-base">{item.name}</span>
+                      <span aria-hidden="true" className="mb-1 min-w-3 flex-1 border-b border-dotted border-background/30" />
+                      <span className="shrink-0 tabular-nums text-sm sm:text-base">
+                        <span className="text-[9px] uppercase tracking-[0.15em] text-background/50">AED</span>{' '}
+                        {item.price}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

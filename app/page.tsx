@@ -14,10 +14,10 @@ export default function Page() {
       <SiteHeader />
       <main>
         <Hero />
-        <Marquee />
-        <Story />
         <FeaturedDrinks />
         <MenuSection />
+        <Marquee />
+        <Story />
         <Ritual />
         <Visit />
       </main>
