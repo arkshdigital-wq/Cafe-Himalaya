@@ -25,18 +25,18 @@ const ridge: RidgeLayer = {
   speed: 0.026,
   stroke: 'rgba(117, 67, 45, 0.58)',
   peaks: [
-    { center: -0.03, height: 0.34, leftWidth: 0.08, rightWidth: 0.055 },
-    { center: 0.07, height: 0.48, leftWidth: 0.07, rightWidth: 0.055 },
-    { center: 0.16, height: 0.62, leftWidth: 0.08, rightWidth: 0.05 },
-    { center: 0.25, height: 0.4, leftWidth: 0.06, rightWidth: 0.07 },
-    { center: 0.34, height: 0.76, leftWidth: 0.075, rightWidth: 0.05 },
-    { center: 0.43, height: 0.94, leftWidth: 0.085, rightWidth: 0.045 },
-    { center: 0.52, height: 0.48, leftWidth: 0.06, rightWidth: 0.075 },
-    { center: 0.61, height: 0.58, leftWidth: 0.075, rightWidth: 0.05 },
-    { center: 0.7, height: 0.8, leftWidth: 0.08, rightWidth: 0.05 },
-    { center: 0.79, height: 0.45, leftWidth: 0.06, rightWidth: 0.08 },
-    { center: 0.88, height: 0.72, leftWidth: 0.08, rightWidth: 0.05 },
-    { center: 0.98, height: 0.86, leftWidth: 0.085, rightWidth: 0.05 },
+    { center: -0.03, height: 0.32, leftWidth: 0.07, rightWidth: 0.05 },
+    { center: 0.055, height: 0.48, leftWidth: 0.06, rightWidth: 0.045 },
+    { center: 0.135, height: 0.34, leftWidth: 0.07, rightWidth: 0.055 },
+    { center: 0.245, height: 0.62, leftWidth: 0.08, rightWidth: 0.05 },
+    { center: 0.325, height: 0.42, leftWidth: 0.065, rightWidth: 0.07 },
+    { center: 0.435, height: 0.94, leftWidth: 0.085, rightWidth: 0.045 },
+    { center: 0.52, height: 0.45, leftWidth: 0.06, rightWidth: 0.075 },
+    { center: 0.625, height: 0.57, leftWidth: 0.075, rightWidth: 0.05 },
+    { center: 0.72, height: 0.8, leftWidth: 0.08, rightWidth: 0.05 },
+    { center: 0.805, height: 0.38, leftWidth: 0.06, rightWidth: 0.075 },
+    { center: 0.92, height: 0.69, leftWidth: 0.075, rightWidth: 0.05 },
+    { center: 1.015, height: 0.85, leftWidth: 0.085, rightWidth: 0.05 },
   ],
 }
 
@@ -53,9 +53,9 @@ function ridgeShape(position: number, peaks: Peak[]) {
   })
 
   const detail =
-    Math.sin(wrappedPosition * Math.PI * 39 + 0.7) * 0.024 +
-    Math.sin(wrappedPosition * Math.PI * 71 + 2.4) * 0.011 +
-    Math.sin(wrappedPosition * Math.PI * 119 + 1.1) * 0.005
+    Math.sin(wrappedPosition * Math.PI * 23 + 0.7) * 0.012 +
+    Math.sin(wrappedPosition * Math.PI * 47 + 2.4) * 0.004 +
+    Math.sin(wrappedPosition * Math.PI * 79 + 1.1) * 0.0015
 
   return Math.max(0.025, Math.min(0.96, 0.025 + highestPeak + detail * Math.pow(highestPeak, 1.35)))
 }
