@@ -15,49 +15,30 @@ type RidgeLayer = {
   parallax: number
   speed: number
   stroke: string
-  snow: string
-  snowline: number
   peaks: Peak[]
 }
 
-const ridgeLayers: RidgeLayer[] = [
-  {
-    base: 0.97,
-    amplitude: 0.48,
-    parallax: 2.5,
-    speed: 0.01,
-    stroke: 'rgba(117, 82, 62, 0.25)',
-    snow: 'rgba(255, 247, 232, 0.42)',
-    snowline: 0.68,
-    peaks: [
-      { center: 0.04, height: 0.34, leftWidth: 0.08, rightWidth: 0.12 },
-      { center: 0.21, height: 0.48, leftWidth: 0.12, rightWidth: 0.08 },
-      { center: 0.39, height: 0.68, leftWidth: 0.1, rightWidth: 0.07 },
-      { center: 0.56, height: 0.38, leftWidth: 0.08, rightWidth: 0.13 },
-      { center: 0.75, height: 0.55, leftWidth: 0.13, rightWidth: 0.08 },
-      { center: 0.94, height: 0.42, leftWidth: 0.09, rightWidth: 0.12 },
-    ],
-  },
-  {
-    base: 0.96,
-    amplitude: 0.76,
-    parallax: 5,
-    speed: 0.026,
-    stroke: 'rgba(117, 67, 45, 0.5)',
-    snow: 'rgba(255, 250, 239, 0.82)',
-    snowline: 0.62,
-    peaks: [
-      { center: -0.02, height: 0.32, leftWidth: 0.09, rightWidth: 0.06 },
-      { center: 0.13, height: 0.58, leftWidth: 0.12, rightWidth: 0.07 },
-      { center: 0.28, height: 0.43, leftWidth: 0.08, rightWidth: 0.12 },
-      { center: 0.42, height: 0.94, leftWidth: 0.11, rightWidth: 0.055 },
-      { center: 0.55, height: 0.5, leftWidth: 0.07, rightWidth: 0.12 },
-      { center: 0.7, height: 0.78, leftWidth: 0.13, rightWidth: 0.065 },
-      { center: 0.84, height: 0.45, leftWidth: 0.075, rightWidth: 0.11 },
-      { center: 0.97, height: 0.86, leftWidth: 0.12, rightWidth: 0.06 },
-    ],
-  },
-]
+const ridge: RidgeLayer = {
+  base: 0.96,
+  amplitude: 0.76,
+  parallax: 5,
+  speed: 0.026,
+  stroke: 'rgba(117, 67, 45, 0.58)',
+  peaks: [
+    { center: -0.03, height: 0.34, leftWidth: 0.08, rightWidth: 0.055 },
+    { center: 0.07, height: 0.48, leftWidth: 0.07, rightWidth: 0.055 },
+    { center: 0.16, height: 0.62, leftWidth: 0.08, rightWidth: 0.05 },
+    { center: 0.25, height: 0.4, leftWidth: 0.06, rightWidth: 0.07 },
+    { center: 0.34, height: 0.76, leftWidth: 0.075, rightWidth: 0.05 },
+    { center: 0.43, height: 0.94, leftWidth: 0.085, rightWidth: 0.045 },
+    { center: 0.52, height: 0.48, leftWidth: 0.06, rightWidth: 0.075 },
+    { center: 0.61, height: 0.58, leftWidth: 0.075, rightWidth: 0.05 },
+    { center: 0.7, height: 0.8, leftWidth: 0.08, rightWidth: 0.05 },
+    { center: 0.79, height: 0.45, leftWidth: 0.06, rightWidth: 0.08 },
+    { center: 0.88, height: 0.72, leftWidth: 0.08, rightWidth: 0.05 },
+    { center: 0.98, height: 0.86, leftWidth: 0.085, rightWidth: 0.05 },
+  ],
+}
 
 function ridgeShape(position: number, peaks: Peak[]) {
   const wrappedPosition = ((position % 1) + 1) % 1
@@ -97,7 +78,7 @@ export function HimalayaOutline() {
     const drawLayer = (layer: RidgeLayer, time: number, reveal: number) => {
       const segments = Math.ceil(width / 2.5) + 2
       const visibleSegments = Math.max(2, Math.ceil(segments * reveal))
-      const points: { x: number; y: number; elevation: number }[] = []
+      const points: { x: number; y: number }[] = []
       const offset = pointer.current * layer.parallax
 
       for (let index = 0; index < segments; index++) {
@@ -106,7 +87,7 @@ export function HimalayaOutline() {
           (x + offset) / Math.max(width, 1) - (time / 1000) * layer.speed,
           layer.peaks,
         )
-        points.push({ x, y: height * layer.base - elevation * height * layer.amplitude, elevation })
+        points.push({ x, y: height * layer.base - elevation * height * layer.amplitude })
       }
 
       const visiblePoints = points.slice(0, visibleSegments)
@@ -123,26 +104,12 @@ export function HimalayaOutline() {
       context.lineCap = 'round'
       context.stroke()
 
-      context.beginPath()
-      let tracingSnowline = false
-      visiblePoints.forEach(({ x, y, elevation }) => {
-        if (elevation > layer.snowline) {
-          if (!tracingSnowline) context.moveTo(x, y + 1.5)
-          else context.lineTo(x, y + 1.5)
-          tracingSnowline = true
-        } else {
-          tracingSnowline = false
-        }
-      })
-      context.strokeStyle = layer.snow
-      context.lineWidth = 1.1
-      context.stroke()
     }
 
     const draw = (time: number, reveal: number) => {
       context.clearRect(0, 0, width, height)
       pointer.current += (pointer.target - pointer.current) * 0.035
-      ridgeLayers.forEach((layer) => drawLayer(layer, time, reveal))
+      drawLayer(ridge, time, reveal)
     }
 
     const animate = (time: number) => {
