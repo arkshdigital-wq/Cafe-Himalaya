@@ -26,7 +26,7 @@ export function SiteHeader() {
       className={cn(
         'isolate fixed inset-x-0 top-0 z-50 transition-all duration-500',
         scrolled
-          ? 'bg-background/90 py-4 text-foreground backdrop-blur-md border-b border-border'
+          ? 'border-b border-border bg-background/95 py-6 text-foreground shadow-sm backdrop-blur-lg'
           : 'bg-background/90 py-5 text-foreground backdrop-blur-md md:bg-transparent md:py-7',
       )}
     >
@@ -50,7 +50,7 @@ export function SiteHeader() {
             {[links.slice(0, 2), links.slice(2)].map((group) => (
               <ul
                 key={group[0].href}
-                className="flex items-center gap-3 text-[8px] uppercase tracking-[0.08em] sm:gap-4 sm:text-[9px] sm:tracking-[0.16em] md:gap-10 md:text-xs md:tracking-[0.2em]"
+                className="flex items-center gap-4 text-[8px] uppercase tracking-[0.08em] sm:gap-6 sm:text-[9px] sm:tracking-[0.16em] md:gap-10 md:text-xs md:tracking-[0.2em]"
               >
                 {group.map((link) => (
                   <li key={link.href}>

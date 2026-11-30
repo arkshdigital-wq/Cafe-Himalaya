@@ -13,9 +13,9 @@ const featuredDrinks = [
     alt: 'Overhead view of a heart-patterned latte in a white cup.',
   },
   {
-    name: 'Smoothies',
-    image: '/images/featured-banana-smoothie.webp',
-    alt: 'Banana smoothie topped with peanut butter, served in a glass.',
+    name: 'Bites',
+    image: '/images/snacks.png',
+    alt: 'Samosas and soft rolls served with chutney at Café Himalaya.'
   },
 ]
 
