@@ -26,7 +26,7 @@ const ridgeLayers: RidgeLayer[] = [
     base: 0.99,
     amplitude: 0.32,
     parallax: 2,
-    speed: 0.0012,
+    speed: 0.01,
     fill: 'rgba(186, 159, 137, 0.22)',
     stroke: 'rgba(117, 82, 62, 0.35)',
     snow: 'rgba(255, 247, 232, 0.26)',
@@ -45,7 +45,7 @@ const ridgeLayers: RidgeLayer[] = [
     base: 0.96,
     amplitude: 0.56,
     parallax: 3.5,
-    speed: 0.0018,
+    speed: 0.018,
     fill: 'rgba(154, 119, 96, 0.2)',
     stroke: 'rgba(117, 67, 45, 0.36)',
     snow: 'rgba(255, 247, 232, 0.48)',
@@ -65,7 +65,7 @@ const ridgeLayers: RidgeLayer[] = [
     base: 0.92,
     amplitude: 0.78,
     parallax: 5,
-    speed: 0.0025,
+    speed: 0.026,
     fill: 'rgba(117, 67, 45, 0.13)',
     stroke: 'rgba(117, 67, 45, 0.48)',
     snow: 'rgba(255, 250, 239, 0.72)',
@@ -128,7 +128,7 @@ export function HimalayaOutline() {
       for (let index = 0; index < segments; index++) {
         const x = (index - 1) * 2.5
         const elevation = ridgeShape(
-          (x + offset) / Math.max(width, 1) + (time / 1000) * layer.speed,
+          (x + offset) / Math.max(width, 1) - (time / 1000) * layer.speed,
           layer.peaks,
         )
         points.push({ x, y: height * layer.base - elevation * height * layer.amplitude, elevation })
