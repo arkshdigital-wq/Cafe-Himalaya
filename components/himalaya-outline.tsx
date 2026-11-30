@@ -14,7 +14,6 @@ type Ridge = {
   amplitude: number
   parallax: number
   speed: number
-  fill: string
   stroke: string
   peaks: Peak[]
 }
@@ -24,13 +23,16 @@ const ridge: Ridge = {
   amplitude: 0.84,
   parallax: 3,
   speed: 0.003,
-  fill: 'rgba(117, 67, 45, 0.07)',
   stroke: 'rgba(117, 67, 45, 0.46)',
   peaks: [
-    { center: 0.08, height: 0.36, leftWidth: 0.12, rightWidth: 0.09 },
+    { center: 0.03, height: 0.23, leftWidth: 0.07, rightWidth: 0.08 },
+    { center: 0.16, height: 0.32, leftWidth: 0.08, rightWidth: 0.11 },
     { center: 0.34, height: 0.68, leftWidth: 0.1, rightWidth: 0.15 },
+    { center: 0.49, height: 0.32, leftWidth: 0.09, rightWidth: 0.09 },
     { center: 0.59, height: 0.43, leftWidth: 0.14, rightWidth: 0.1 },
+    { center: 0.72, height: 0.29, leftWidth: 0.08, rightWidth: 0.1 },
     { center: 0.84, height: 0.78, leftWidth: 0.12, rightWidth: 0.16 },
+    { center: 0.97, height: 0.34, leftWidth: 0.08, rightWidth: 0.1 },
     { center: 1.08, height: 0.4, leftWidth: 0.1, rightWidth: 0.12 },
   ],
 }
@@ -48,9 +50,10 @@ function ridgeShape(position: number, peaks: Peak[]) {
   })
 
   const detail =
-    Math.sin(wrappedPosition * Math.PI * 46 + 0.4) * 0.012 +
-    Math.sin(wrappedPosition * Math.PI * 83 + 2.1) * 0.006 +
-    Math.sin(wrappedPosition * Math.PI * 137 + 0.8) * 0.003
+    Math.sin(wrappedPosition * Math.PI * 46 + 0.4) * 0.026 +
+    Math.sin(wrappedPosition * Math.PI * 83 + 2.1) * 0.012 +
+    Math.sin(wrappedPosition * Math.PI * 137 + 0.8) * 0.006 +
+    Math.sin(wrappedPosition * Math.PI * 203 + 1.3) * 0.0025
   return Math.max(0.025, Math.min(0.92, 0.035 + highestPeak + detail * Math.pow(highestPeak, 1.5)))
 }
 
@@ -67,12 +70,14 @@ export function HimalayaOutline() {
     let width = 0
     let height = 0
     let animationFrame = 0
+    let animationStart: number | null = null
 
-    const draw = (time: number) => {
+    const draw = (time: number, reveal: number) => {
       context.clearRect(0, 0, width, height)
       pointer.current += (pointer.target - pointer.current) * 0.035
       const seconds = time / 1000
       const segments = Math.ceil(width / 2.5) + 2
+      const visibleSegments = Math.max(2, Math.ceil(segments * reveal))
 
       const points: { x: number; y: number; elevation: number }[] = []
       const offset = pointer.current * ridge.parallax
@@ -87,30 +92,19 @@ export function HimalayaOutline() {
       }
 
       context.beginPath()
-      points.forEach(({ x, y }, index) => {
-        if (index === 0) context.moveTo(x, y)
-        else context.lineTo(x, y)
-      })
-      context.lineTo(width, height)
-      context.lineTo(0, height)
-      context.closePath()
-      context.fillStyle = ridge.fill
-      context.fill()
-
-      context.beginPath()
-      points.forEach(({ x, y }, index) => {
+      points.slice(0, visibleSegments).forEach(({ x, y }, index) => {
         if (index === 0) context.moveTo(x, y)
         else context.lineTo(x, y)
       })
       context.strokeStyle = ridge.stroke
-      context.lineWidth = 1.35
+      context.lineWidth = 1.5
       context.lineJoin = 'round'
       context.lineCap = 'round'
       context.stroke()
 
       context.beginPath()
       let tracingSnowline = false
-      points.forEach(({ x, y, elevation }) => {
+      points.slice(0, visibleSegments).forEach(({ x, y, elevation }) => {
         if (elevation > 0.55) {
           if (!tracingSnowline) context.moveTo(x, y + 2)
           else context.lineTo(x, y + 2)
@@ -125,7 +119,9 @@ export function HimalayaOutline() {
     }
 
     const animate = (time: number) => {
-      draw(time)
+      if (animationStart === null) animationStart = time
+      const reveal = Math.min(1, (time - animationStart) / 2200)
+      draw(time, reveal)
       animationFrame = window.requestAnimationFrame(animate)
     }
 
@@ -137,7 +133,7 @@ export function HimalayaOutline() {
       canvas.width = Math.round(width * pixelRatio)
       canvas.height = Math.round(height * pixelRatio)
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
-      if (reducedMotion.matches) draw(0)
+      if (reducedMotion.matches) draw(0, 1)
     }
 
     const onPointerMove = (event: PointerEvent) => {
@@ -147,8 +143,11 @@ export function HimalayaOutline() {
 
     const onMotionChange = () => {
       window.cancelAnimationFrame(animationFrame)
-      if (reducedMotion.matches) draw(0)
-      else animationFrame = window.requestAnimationFrame(animate)
+      if (reducedMotion.matches) draw(0, 1)
+      else {
+        animationStart = null
+        animationFrame = window.requestAnimationFrame(animate)
+      }
     }
 
     const resizeObserver = new ResizeObserver(resize)
