@@ -215,13 +215,13 @@ export function MenuSection() {
           tabIndex={0}
           className="menu-panel-enter mt-4 grid overflow-hidden border border-background/15 bg-background/[0.035] md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]"
         >
-          <figure className="group relative aspect-[4/3] min-h-64 overflow-hidden bg-background/10 md:aspect-auto md:min-h-[34rem]">
+          <figure className="menu-photo group relative aspect-[4/3] min-h-64 overflow-hidden bg-background/10 md:aspect-auto md:min-h-[34rem]">
             <Image
               src={category.image}
               alt={category.imageAlt}
               fill
               sizes="(max-width: 767px) 100vw, 45vw"
-              className="object-cover transition-[transform,filter] duration-700 ease-out group-hover:scale-[1.07] group-hover:saturate-[1.12]"
+              className="menu-photo-image object-cover transition-[transform,filter] duration-700 ease-out"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-foreground/75 via-foreground/5 to-transparent" aria-hidden="true" />
             <figcaption className="absolute inset-x-0 bottom-0 p-6 text-background sm:p-8">
@@ -239,8 +239,8 @@ export function MenuSection() {
             </div>
             <ul aria-label={category.name} className="grid content-start gap-x-8 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
               {category.items.map((item) => (
-                <li key={`${category.name}-${item.name}`} className="group/item flex min-w-0 items-baseline gap-2 border-b border-background/10 py-3 transition-colors duration-300 hover:border-accent/50 sm:gap-3">
-                  <span className="min-w-0 transition-colors duration-300 group-hover/item:text-accent text-sm sm:text-base">{item.name}</span>
+                <li key={`${category.name}-${item.name}`} className="menu-item-row flex min-w-0 items-baseline gap-2 border-b border-background/10 py-3 transition-colors duration-300 hover:border-accent/50 sm:gap-3">
+                  <span className="menu-item-name min-w-0 text-sm transition-[color,font-style] duration-300 sm:text-base">{item.name}</span>
                   <span aria-hidden="true" className="mb-1 min-w-3 flex-1 border-b border-dotted border-background/30 transition-colors duration-300 group-hover/item:border-accent/70" />
                   <span className="shrink-0 tabular-nums text-sm sm:text-base">
                     <span className="text-[9px] uppercase tracking-[0.15em] text-background/50">AED</span>{' '}
