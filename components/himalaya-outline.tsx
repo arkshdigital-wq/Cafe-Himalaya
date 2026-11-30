@@ -14,7 +14,6 @@ type RidgeLayer = {
   amplitude: number
   parallax: number
   speed: number
-  fill: string
   stroke: string
   snow: string
   snowline: number
@@ -23,63 +22,39 @@ type RidgeLayer = {
 
 const ridgeLayers: RidgeLayer[] = [
   {
-    base: 0.99,
-    amplitude: 0.32,
-    parallax: 2,
+    base: 0.97,
+    amplitude: 0.48,
+    parallax: 2.5,
     speed: 0.01,
-    fill: 'rgba(186, 159, 137, 0.22)',
-    stroke: 'rgba(117, 82, 62, 0.35)',
-    snow: 'rgba(255, 247, 232, 0.26)',
-    snowline: 0.72,
+    stroke: 'rgba(117, 82, 62, 0.25)',
+    snow: 'rgba(255, 247, 232, 0.42)',
+    snowline: 0.68,
     peaks: [
-      { center: 0.02, height: 0.25, leftWidth: 0.06, rightWidth: 0.1 },
-      { center: 0.17, height: 0.38, leftWidth: 0.12, rightWidth: 0.08 },
-      { center: 0.31, height: 0.28, leftWidth: 0.08, rightWidth: 0.11 },
-      { center: 0.47, height: 0.46, leftWidth: 0.1, rightWidth: 0.14 },
-      { center: 0.64, height: 0.3, leftWidth: 0.09, rightWidth: 0.08 },
-      { center: 0.79, height: 0.42, leftWidth: 0.13, rightWidth: 0.09 },
-      { center: 0.96, height: 0.34, leftWidth: 0.08, rightWidth: 0.12 },
+      { center: 0.04, height: 0.34, leftWidth: 0.08, rightWidth: 0.12 },
+      { center: 0.21, height: 0.48, leftWidth: 0.12, rightWidth: 0.08 },
+      { center: 0.39, height: 0.68, leftWidth: 0.1, rightWidth: 0.07 },
+      { center: 0.56, height: 0.38, leftWidth: 0.08, rightWidth: 0.13 },
+      { center: 0.75, height: 0.55, leftWidth: 0.13, rightWidth: 0.08 },
+      { center: 0.94, height: 0.42, leftWidth: 0.09, rightWidth: 0.12 },
     ],
   },
   {
     base: 0.96,
-    amplitude: 0.56,
-    parallax: 3.5,
-    speed: 0.018,
-    fill: 'rgba(154, 119, 96, 0.2)',
-    stroke: 'rgba(117, 67, 45, 0.36)',
-    snow: 'rgba(255, 247, 232, 0.48)',
-    snowline: 0.66,
-    peaks: [
-      { center: 0.01, height: 0.34, leftWidth: 0.08, rightWidth: 0.12 },
-      { center: 0.14, height: 0.56, leftWidth: 0.12, rightWidth: 0.08 },
-      { center: 0.29, height: 0.38, leftWidth: 0.08, rightWidth: 0.13 },
-      { center: 0.44, height: 0.75, leftWidth: 0.12, rightWidth: 0.07 },
-      { center: 0.57, height: 0.43, leftWidth: 0.08, rightWidth: 0.12 },
-      { center: 0.72, height: 0.64, leftWidth: 0.13, rightWidth: 0.08 },
-      { center: 0.88, height: 0.46, leftWidth: 0.09, rightWidth: 0.12 },
-      { center: 1.03, height: 0.62, leftWidth: 0.11, rightWidth: 0.08 },
-    ],
-  },
-  {
-    base: 0.92,
-    amplitude: 0.78,
+    amplitude: 0.76,
     parallax: 5,
     speed: 0.026,
-    fill: 'rgba(117, 67, 45, 0.13)',
-    stroke: 'rgba(117, 67, 45, 0.48)',
-    snow: 'rgba(255, 250, 239, 0.72)',
-    snowline: 0.58,
+    stroke: 'rgba(117, 67, 45, 0.5)',
+    snow: 'rgba(255, 250, 239, 0.82)',
+    snowline: 0.62,
     peaks: [
-      { center: -0.03, height: 0.34, leftWidth: 0.09, rightWidth: 0.06 },
-      { center: 0.12, height: 0.62, leftWidth: 0.12, rightWidth: 0.07 },
+      { center: -0.02, height: 0.32, leftWidth: 0.09, rightWidth: 0.06 },
+      { center: 0.13, height: 0.58, leftWidth: 0.12, rightWidth: 0.07 },
       { center: 0.28, height: 0.43, leftWidth: 0.08, rightWidth: 0.12 },
-      { center: 0.41, height: 0.94, leftWidth: 0.11, rightWidth: 0.055 },
-      { center: 0.53, height: 0.48, leftWidth: 0.07, rightWidth: 0.12 },
-      { center: 0.68, height: 0.77, leftWidth: 0.13, rightWidth: 0.065 },
-      { center: 0.82, height: 0.45, leftWidth: 0.075, rightWidth: 0.11 },
-      { center: 0.94, height: 0.82, leftWidth: 0.12, rightWidth: 0.06 },
-      { center: 1.08, height: 0.48, leftWidth: 0.08, rightWidth: 0.1 },
+      { center: 0.42, height: 0.94, leftWidth: 0.11, rightWidth: 0.055 },
+      { center: 0.55, height: 0.5, leftWidth: 0.07, rightWidth: 0.12 },
+      { center: 0.7, height: 0.78, leftWidth: 0.13, rightWidth: 0.065 },
+      { center: 0.84, height: 0.45, leftWidth: 0.075, rightWidth: 0.11 },
+      { center: 0.97, height: 0.86, leftWidth: 0.12, rightWidth: 0.06 },
     ],
   },
 ]
@@ -136,17 +111,6 @@ export function HimalayaOutline() {
 
       const visiblePoints = points.slice(0, visibleSegments)
       if (visiblePoints.length < 2) return
-
-      context.beginPath()
-      visiblePoints.forEach(({ x, y }, index) => {
-        if (index === 0) context.moveTo(x, y)
-        else context.lineTo(x, y)
-      })
-      context.lineTo(visiblePoints[visiblePoints.length - 1].x, height)
-      context.lineTo(visiblePoints[0].x, height)
-      context.closePath()
-      context.fillStyle = layer.fill
-      context.fill()
 
       context.beginPath()
       visiblePoints.forEach(({ x, y }, index) => {
